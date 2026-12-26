@@ -1,0 +1,566 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>حلبة الإشعاع - نسخة صفاء الاحترافية</title><meta name="claude:search" content="لعبة مراجعة لأسئلة العلاج الإشعاعي ببطاقات قابلة للقلب، مع امتحان موقوت وخريطة جزر وملف للأخطاء.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#4b2a9e,#170f3d 55%,#0d0824);color:#fff;font-family:Tajawal,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:14px 12px 40px}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;margin:6px 0}
+h1{font-size:46px;color:#ffd21f;text-shadow:0 4px 0 #b4235f}
+button,select{font:700 16px Tajawal,system-ui;color:#fff;background:#2d2168;border:0;border-bottom:4px solid #150e38;border-radius:16px;padding:12px;cursor:pointer}
+button:active{transform:translateY(3px)}
+.g{background:#079a62}.r{background:#d22a55}.y{background:#ffd21f;color:#241600}.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.row>*{flex:1}
+.mode{display:block;width:100%;text-align:right;margin:12px 0;padding:22px;font-size:26px;font-family:Lalezar,Tajawal}.mode small{display:block;font:400 14px Tajawal}
+.item{display:block;background:#ffffff12;border-radius:14px;padding:12px;margin:8px 0}.item p{direction:ltr;text-align:left;white-space:pre-line;margin:6px 0}input{width:20px;height:20px}
+#card{position:relative;min-height:62vh;border-radius:30px;padding:22px 18px;background:#fff;color:#1b1147;display:flex;flex-direction:column;justify-content:center;gap:14px;box-shadow:0 0 0 5px #ffd21f,0 22px 60px #0009;touch-action:none;user-select:none;cursor:pointer}
+.en{direction:ltr;text-align:left;white-space:pre-line;line-height:1.6;unicode-bidi:plaintext}.q{font-size:clamp(22px,6vw,32px);font-weight:900}.a{font-size:clamp(18px,4.8vw,23px);background:#e6fff3;border-radius:16px;padding:14px}
+#phrase{text-align:center;font:400 30px Lalezar,Tajawal;color:#b4235f;min-height:48px}
+.spin{animation:spin .5s}@keyframes spin{50%{transform:rotateY(90deg)}}
+.wob{animation:wob .6s}@keyframes wob{20%{transform:rotate(-5deg) scale(1.05)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg) scale(.96)}}
+.arc{position:fixed;top:0;bottom:0;width:45vw;opacity:0;pointer-events:none;filter:blur(18px);z-index:5}#aR{right:-20vw;border-radius:50% 0 0 50%;background:#00ff8c}#aL{left:-20vw;border-radius:0 50% 50% 0;background:#ff1744}
+.fx{position:fixed;z-index:20;pointer-events:none;font:400 38px Lalezar,Tajawal;text-align:center;text-shadow:0 3px 0 #000,0 0 18px #ff2d95;color:#ffd21f;white-space:nowrap}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:15}#print{display:none}
+.hud{display:flex;gap:5px}.hud>*{flex:1;font-size:11px;text-align:center;background:#0d0824;border:2px solid #38e8ff;border-radius:10px;padding:5px;box-shadow:0 0 10px #38e8ff66}.hud b{display:block;font:400 20px Lalezar;color:#ffd21f}
+.bar{height:8px;background:#ffffff22;margin:10px 0;border-radius:9px}.bar i{display:block;height:100%;background:#ffd21f;border-radius:9px}
+#card.back{background:repeating-linear-gradient(45deg,#35207f 0 18px,#2b1968 18px 36px);color:#fff;text-align:center}#card.back #phrase{color:#ffd21f;font-size:44px;text-shadow:0 4px 0 #000}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.tile input{position:absolute;opacity:0}.tile span{display:block;text-align:center;padding:12px 2px;border-radius:16px;background:#221755;border:3px solid #4b3a99;font-size:12px}.tile b{display:block;font:400 34px Lalezar}.tile input:checked+span{background:#ffd21f;color:#1b1147;border-color:#fff;box-shadow:0 0 18px #ffd21f}
+.toast{position:fixed;z-index:30;bottom:18px;left:16px;right:16px;text-align:center;background:#000d;border:2px solid #ffd21f;border-radius:14px;padding:12px;font-weight:700}
+.stage{position:fixed;inset:0;z-index:12;background:#0d0824e6;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7vh;gap:14px;text-align:center;overflow:hidden}
+.banner{animation:in .7s cubic-bezier(.2,1.8,.4,1)}.banner b{display:block;font:400 52px Lalezar;color:#ffd21f;text-shadow:0 5px 0 #b4235f;animation:wob 1s infinite}.banner span{display:block;font:400 28px Lalezar;margin:6px}.banner em{color:#38e8ff;font-weight:900}
+.l2,.l3{background:radial-gradient(circle,#b4235ff2,#0d0824f5 70%)}@keyframes in{from{transform:scale(0) rotate(-30deg)}}
+.plane{position:absolute;top:14%;left:0;display:flex;align-items:center;animation:pl 3.2s ease-in-out forwards}.plane i{order:-1;font:400 24px Lalezar}@keyframes pl{from{transform:translateX(-260px)}40%,55%{transform:translateX(25vw) rotate(-6deg)}to{transform:translateX(120vw) rotate(-15deg)}}
+.arc{display:flex;align-items:center;font:400 34px Lalezar;filter:none;width:42vw;right:auto}#aR{right:0;left:auto;justify-content:center;background:linear-gradient(270deg,#00c777,#00c77700)}#aL{left:0;justify-content:center;background:linear-gradient(90deg,#ff1744,#ff174400)}#aR::after{content:"✓ صح"}#aL::after{content:"✕ خطأ"}
+#aU{position:fixed;top:0;left:0;right:0;height:22vh;opacity:0;pointer-events:none;z-index:6;display:grid;place-items:center;font:400 34px Lalezar;color:#231800;background:linear-gradient(#ffd21f,#ffd21f00);border-radius:0 0 50% 50%}
+.trail{display:flex;gap:5px;margin:10px 0 4px}.trail i{flex:1;height:10px;border-radius:8px;background:#ffffff30}.trail .ok{background:#00d283}.trail .bad{background:#ff3b60}.trail .now{background:#ffd21f;box-shadow:0 0 12px #ffd21f}
+.alarm{animation:al .25s infinite;background:#d22a55!important}@keyframes al{25%{transform:rotate(-6deg) scale(1.08)}75%{transform:rotate(6deg)}}
+body.sea{background:linear-gradient(#0b6e8f,#04283a)}body.sea #card{box-shadow:0 0 0 6px #19c6b7,0 20px 50px #0008}body.sea .banner b{color:#7dfff0}#view{height:52vh;border-radius:24px;overflow:hidden;border:4px solid #ffd21f;color:#fff;text-align:center}.adv{background:linear-gradient(120deg,#0a9396,#1d6fd1)}
+#map{width:100%;display:block;border:4px solid #fff;border-radius:28px}.wave{animation:wv 3s ease-in-out infinite}@keyframes wv{50%{transform:translateX(9px)}}.star{animation:tw 1.4s infinite}@keyframes tw{50%{opacity:.6}}
+
+/* ===== أنميشن صفاء على الخريطة ===== */
+#hero .body{animation:br 1.6s ease-in-out infinite}@keyframes br{50%{transform:translateY(-3px)}}
+.walk .leg{animation:st .32s infinite alternate}.walk .l1,.walk .ar{animation-delay:-.32s}.walk .arm{animation:st .32s infinite alternate}
+@keyframes st{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+.cheer .al{animation:ul .32s infinite alternate}.cheer .ar{animation:ur .32s infinite alternate}
+@keyframes ul{from{transform:rotate(120deg)}to{transform:rotate(160deg)}}
+@keyframes ur{from{transform:rotate(-120deg)}to{transform:rotate(-160deg)}}
+#hero.cheer .body{animation:jp .4s infinite alternate}@keyframes jp{to{transform:translateY(-22px)}}
+#hero.bored .safa-head{animation:lookAround 4.2s ease-in-out infinite;transform-origin:0 -62px}
+@keyframes lookAround{
+  0%,100%{transform:rotate(0deg) translateX(0)}
+  18%{transform:rotate(-14deg) translateX(-4px)}
+  36%{transform:rotate(14deg) translateX(4px)}
+  56%{transform:rotate(0deg) translateY(-5px)}
+  75%{transform:rotate(-8deg) translateY(2px)}
+}
+#hero.bored .body{animation:boredSigh 3.6s ease-in-out infinite}
+@keyframes boredSigh{0%,100%{transform:translateY(0)}50%{transform:translateY(3px) scaleY(.97)}}
+
+/* ===== مسرح احتفالات صفاء بالكويز (Safa Celebration Stage) ===== */
+#safa-overlay{
+  position:fixed;inset:0;z-index:40;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#safa-overlay.active{pointer-events:auto;background:radial-gradient(circle at 50% 45%,#ffd21f22,#0d082499 75%)}
+.safa-actor{
+  position:relative;width:190px;height:250px;
+  display:flex;align-items:flex-end;justify-content:center;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.55));
+}
+.safa-actor svg{width:190px;height:250px;overflow:visible}
+.safa-badge{
+  margin-top:8px;padding:8px 20px;border-radius:999px;
+  background:#1b1147ee;border:3px solid #ffd21f;color:#ffd21f;
+  font:400 28px Lalezar,Tajawal;text-shadow:0 2px 0 #000;
+  box-shadow:0 8px 22px #0008;
+  animation:badgePop .35s cubic-bezier(.2,1.6,.4,1);
+}
+@keyframes badgePop{from{transform:scale(.4) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.safa-skip{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  z-index:45;background:#0d0824ee;border:2px solid #fff;border-radius:999px;
+  padding:8px 22px;font:700 14px Tajawal;color:#fff;cursor:pointer;
+}
+.safa-sprite-img{
+  max-width:190px;max-height:240px;object-fit:contain;
+  mix-blend-mode:multiply; /* يخفي الخلفية البيضاء تلقائياً لو استخدمت صورة بخلفية بيضة */
+}
+.safa-sprite-img.cutout{mix-blend-mode:normal}
+
+/* ---- سيناريوهات الاحتفال المتنوعة (بدون تكرار ممل) ---- */
+/* 1. احتفال كريستيانو رونالدو (SIUUU!) */
+.fx-siuuu .safa-actor{animation:siuuuTimeline 3.1s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes siuuuTimeline{
+  0%{transform:translateY(-90vh) scale(.75);opacity:0}
+  18%{transform:translateY(0) scale(1.1,.85);opacity:1}
+  30%{transform:translateY(-75px) rotate(180deg) scale(1.05)}
+  44%{transform:translateY(-95px) rotate(360deg) scale(1.1)}
+  56%{transform:translateY(0) scale(1.18,.82)}
+  68%{transform:translateY(-12px) scale(1.06)}
+  82%{transform:translateY(0) scale(1.05);opacity:1}
+  100%{transform:translateX(115vw) rotate(12deg) scale(.7);opacity:0}
+}
+.fx-siuuu .arm-l{animation:siuuuArmL 3.1s ease-in-out forwards;transform-origin:-16px -44px}
+.fx-siuuu .arm-r{animation:siuuuArmR 3.1s ease-in-out forwards;transform-origin:16px -44px}
+@keyframes siuuuArmL{0%,42%{transform:rotate(0)}52%,85%{transform:rotate(-58deg)}100%{transform:rotate(20deg)}}
+@keyframes siuuuArmR{0%,42%{transform:rotate(0)}52%,85%{transform:rotate(58deg)}100%{transform:rotate(-20deg)}}
+
+/* 2. احتفال ميسي (الإشارة للسماء بهدوء وهيبة) */
+.fx-messi .safa-actor{animation:messiTimeline 3.1s ease-in-out forwards}
+@keyframes messiTimeline{
+  0%{transform:translateX(-110vw) scale(.9);opacity:0}
+  24%{transform:translateX(0) scale(1);opacity:1}
+  35%,76%{transform:translateY(-12px) scale(1.06);opacity:1}
+  88%{transform:translateX(0) scale(.98);opacity:1}
+  100%{transform:translateX(110vw) scale(.85);opacity:0}
+}
+.fx-messi .arm-l,.fx-messi .arm-r{animation:messiSky 3.1s ease-in-out forwards}
+.fx-messi .arm-l{transform-origin:-16px -44px}.fx-messi .arm-r{transform-origin:16px -44px}
+@keyframes messiSky{0%,22%{transform:rotate(0)}36%,80%{transform:rotate(155deg)}100%{transform:rotate(0)}}
+
+/* 3. احتفال القرد / المونكي (قفزات جنونية ومرح) */
+.fx-monkey .safa-actor{animation:monkeyTimeline 3.0s ease-in-out forwards}
+@keyframes monkeyTimeline{
+  0%{transform:translateY(-85vh) rotate(-25deg);opacity:0}
+  15%{transform:translateY(0) scale(1.2,.78);opacity:1}
+  28%{transform:translate(-55px,-65px) rotate(-14deg)}
+  42%{transform:translate(0,0) scale(1.15,.85)}
+  56%{transform:translate(55px,-68px) rotate(14deg)}
+  70%{transform:translate(0,0) scale(1.1,.9)}
+  82%{transform:translateY(-28px) rotate(0);opacity:1}
+  100%{transform:translateY(110vh) rotate(25deg);opacity:0}
+}
+.fx-monkey .arm-l{animation:monkeyWave .28s infinite alternate;transform-origin:-16px -44px}
+.fx-monkey .arm-r{animation:monkeyWaveR .28s infinite alternate;transform-origin:16px -44px}
+@keyframes monkeyWave{from{transform:rotate(135deg)}to{transform:rotate(75deg)}}
+@keyframes monkeyWaveR{from{transform:rotate(-135deg)}to{transform:rotate(-75deg)}}
+
+/* 4. الشقلبة الهوائية (Backflip Ninja) */
+.fx-flip .safa-actor{animation:flipTimeline 2.9s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes flipTimeline{
+  0%{transform:translateX(100vw) scale(.8);opacity:0}
+  20%{transform:translateX(0) translateY(0) scale(1);opacity:1}
+  32%{transform:translateY(12px) scale(1.18,.78)}
+  56%{transform:translateY(-115px) rotate(-360deg) scale(1.05)}
+  72%{transform:translateY(0) rotate(-360deg) scale(1.16,.84)}
+  86%{transform:translateY(0) rotate(-360deg) scale(1);opacity:1}
+  100%{transform:translateX(-115vw) rotate(-380deg) scale(.75);opacity:0}
+}
+
+/* 5. الشرمدان / رقصة الانتصار الجانبية + باي باي */
+.fx-sharmdan .safa-actor{animation:sharmdanTimeline 3.3s ease-in-out forwards}
+@keyframes sharmdanTimeline{
+  0%{transform:translateY(90vh) scale(.7);opacity:0}
+  20%{transform:translateY(0) scale(1.05);opacity:1}
+  34%{transform:translateX(-28px) rotate(-10deg)}
+  48%{transform:translateX(28px) rotate(10deg)}
+  62%{transform:translateX(-22px) rotate(-8deg)}
+  74%{transform:translateX(0) rotate(0)}
+  86%{transform:translateX(0) scale(1);opacity:1}
+  100%{transform:translateX(105vw) scale(.7);opacity:0}
+}
+.fx-sharmdan .arm-r{animation:byeWave .26s 6 alternate 2.2s;transform-origin:16px -44px}
+@keyframes byeWave{from{transform:rotate(-130deg)}to{transform:rotate(-165deg)}}
+
+/* 6. النزول بالباراشوت / هبوط البطل */
+.fx-hero .safa-actor{animation:heroDrop 3.0s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes heroDrop{
+  0%{transform:translateY(-100vh) rotate(-18deg);opacity:0}
+  28%{transform:translateY(-40px) rotate(10deg);opacity:1}
+  44%{transform:translateY(0) scale(1.22,.76)}
+  58%{transform:translateY(-18px) scale(1)}
+  78%{transform:translateY(0) scale(1.05);opacity:1}
+  100%{transform:translateY(-100vh) scale(.65);opacity:0}
+}
+
+/* 7. تلويحة الباي باي الودودة (Pop & Wave) */
+.fx-bye .safa-actor{animation:byeTimeline 2.8s ease-in-out forwards}
+@keyframes byeTimeline{
+  0%{transform:translateY(100vh) scale(.6);opacity:0}
+  22%{transform:translateY(-15px) scale(1.08);opacity:1}
+  36%,76%{transform:translateY(0) scale(1);opacity:1}
+  100%{transform:translateY(100vh) scale(.6);opacity:0}
+}
+.fx-bye .arm-r{animation:byeWave .24s infinite alternate;transform-origin:16px -44px}
+
+/* 8. احتفال الدبكة / النط المزدوج */
+.fx-dance .safa-actor{animation:danceTimeline 3.0s ease-in-out forwards}
+@keyframes danceTimeline{
+  0%{transform:translateX(-110vw);opacity:0}
+  18%{transform:translateX(0) rotate(0);opacity:1}
+  30%{transform:translateY(-35px) rotate(-12deg)}
+  44%{transform:translateY(0) rotate(12deg)}
+  58%{transform:translateY(-42px) rotate(-12deg)}
+  72%{transform:translateY(0) rotate(8deg)}
+  84%{transform:translateY(0) rotate(0);opacity:1}
+  100%{transform:translateX(-115vw) rotate(-15deg);opacity:0}
+}
+
+/* ===== زر تحميل صور صفاء المخصصة (اختياري) ===== */
+.safa-panel{background:#ffffff12;border:2px dashed #38e8ff88;border-radius:16px;padding:12px;margin:10px 0;font-size:13px}
+.safa-panel .row{margin:6px 0 0}
+
+/* ===== بقية تنسيقات الكويز الأصلية ===== */
+#card.short{min-height:26vh}.peek{display:block;width:100%;margin:10px 0 4px}.sheet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.sheet.open{grid-template-rows:1fr}.sheet>div{overflow:auto;min-height:0;max-height:34vh;color:#1b1147;padding-block:0}.sheet.open>div{padding-block:14px}.dock{position:sticky;bottom:8px;z-index:4}
+.toast{top:10px;bottom:auto;animation:dn .4s cubic-bezier(.2,1.6,.4,1)}@keyframes dn{from{transform:translateY(-120%)}}
+.drop{position:fixed;top:78px;left:12px;right:12px;z-index:25;text-align:center;pointer-events:none;font:400 27px Lalezar;color:#ffd21f;background:#1b1147ee;border:3px solid #ffd21f;border-radius:18px;padding:6px;animation:fall 1.9s forwards}@keyframes fall{0%{transform:translateY(-200px)}18%,82%{transform:none}100%{transform:translateY(-200px)}}
+.clock{width:46px;height:48px;display:block;margin:auto}.sec{animation:sp 4s steps(20) infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.panic .sec{animation-duration:1s}.panic .clock{animation:ring .18s infinite;transform-origin:50% 60%;scale:1.25;filter:drop-shadow(0 0 8px #ff1744)}@keyframes ring{25%{rotate:-14deg}75%{rotate:14deg}}
+.panic #card{animation:tense .5s infinite}@keyframes tense{25%{transform:perspective(700px) rotateY(5deg) translateX(-4px)}75%{transform:perspective(700px) rotateY(-5deg) translateX(4px)}}
+body.panic::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:11;box-shadow:inset 0 0 45px 14px #ff1744;animation:beat .6s infinite alternate}@keyframes beat{from{opacity:.25}}
+.laugh{display:none}.cheer .laugh{display:inline}.cheer .smile{display:none}.leaf{animation:sway 3s ease-in-out infinite}@keyframes sway{50%{transform:translateX(3px)}}
+@media print{body{background:#fff;color:#000}main,canvas,.arc,.fx,#safa-overlay{display:none}#print{display:block;padding:10px}#print article{break-inside:avoid;border-bottom:1px solid #999;direction:ltr;white-space:pre-line}}
+
+.safa-real-img{
+  width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));
+  border-radius:16px;
+}
+.safa-hero-stage{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);
+  z-index:26;pointer-events:none;
+  width:112px;height:152px;
+  display:flex;align-items:flex-end;justify-content:center;
+  transition:transform .35s ease;
+}
+.safa-hero-stage img{
+  width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));
+}
+.safa-hero-stage.bored img{animation:safaBoredReal 3.4s ease-in-out infinite}
+@keyframes safaBoredReal{
+  0%,100%{transform:translateX(0) rotate(0deg)}
+  25%{transform:translateX(-12px) rotate(-4deg)}
+  50%{transform:translateX(12px) rotate(4deg)}
+  75%{transform:translateY(-6px) rotate(0deg)}
+}
+.safa-hero-stage.cheer img{animation:safaCheerReal .55s ease-in-out infinite alternate}
+@keyframes safaCheerReal{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(-18px) scale(1.06)}
+}
+
+</style></head><body><main id="app"></main><div class="arc" id="aR"></div><div class="arc" id="aL"></div><div id="aU">⤴ تخطي (Skip)</div><div id="safa-overlay"></div><canvas id="cv"></canvas><div id="print"></div>
+<script>
+'use strict';
+const Q=[{"id":"Q430","lec":1,"q":"Compare the location of the radiation source and the determinant of dose localization in EBRT, brachytherapy and systemic radionuclide therapy.","a":"EBRT: An external source delivers directed and shaped beams.\nBrachytherapy: The source is within or near the target, with rapid dose fall-off.\nSystemic radionuclide therapy: The administered radionuclide localizes according to biological uptake and distribution."},{"id":"Q442","lec":1,"q":"Distinguish acceptance testing, commissioning, routine QA and patient-specific QA in one sentence each.","a":"Acceptance: verifies equipment specifications.\nCommissioning: characterizes the system for clinical use.\nRoutine QA: checks that performance remains within tolerance.\nPatient-specific QA: verifies delivery of the individual treatment plan."},{"id":"Q447","lec":1,"q":"Distinguish electromagnetic radiation from particulate radiation and give one radiotherapy example of each.","a":"Electromagnetic radiation consists of photons, such as therapeutic X-rays or gamma rays. Particulate radiation consists of particles, such as therapeutic electrons or protons."},{"id":"Q463","lec":1,"q":"Differentiate beam modulation from image guidance using one example of each.","a":"Beam modulation changes beam fluence to shape the dose, as in IMRT or VMAT. IGRT verifies patient position and anatomy using imaging, for example CBCT."},{"id":"Q407","lec":2,"q":"Interpret the linear and quadratic components of the LQ model without treating them as literal counts of DNA breaks.","a":"SF = exp[−(αD + βD²)]. The linear term αD is proportional to dose; the quadratic term βD² increases with the square of dose. Both are model components of cell killing, not direct counts of DNA breaks."},{"id":"Q418","lec":2,"q":"Describe isolated base damage, a single-strand break and a double-strand break.","a":"Base damage: chemical alteration of a DNA base.\nSingle-strand break (SSB): break in one DNA strand.\nDouble-strand break (DSB): breaks in both DNA strands."},{"id":"Q423","lec":2,"q":"Explain why HR availability is influenced by the cell cycle.","a":"Homologous recombination (HR) requires an intact homologous DNA template. It is most available during S and G2 phases, when sister chromatids are available for repair."},{"id":"Q438","lec":2,"q":"Under the idealized LQ model, explain why increasing the number of equal fractions at fixed total dose can change cell survival even when proliferation is ignored.","a":"With complete repair between fractions, −ln(SF) = αD + βD²/n. At a fixed total dose D, increasing the number of fractions n reduces the quadratic term while the linear term remains constant. Survival therefore increases for positive β."},{"id":"Q415","lec":3,"q":"Explain why a reference dosimetry result should state its beam quality, reference geometry, calibration and corrections.","a":"Beam quality and geometry define the measurement conditions. The calibration coefficient relates detector response to the reference quantity. Correction factors account for effects such as temperature, pressure, polarity and recombination. These are necessary for accurate, reproducible dosimetry."},{"id":"Q431","lec":3,"q":"Explain the relationship between kerma and collision kerma, and identify a condition favoring agreement with dose.","a":"Kerma is the initial kinetic energy transferred to charged particles per unit mass. K = Kcol + Krad. Collision kerma excludes energy lost by radiative processes. Under charged-particle equilibrium (CPE) and suitable conditions, absorbed dose equals collision kerma."},{"id":"Q444","lec":3,"q":"Compare a useful application or property of a chamber, an integrating OSL/TLD dosimeter and a semiconductor detector.","a":"Ionization chamber: reference dosimetry.\nOSL/TLD: integrates dose over an exposure period.\nSemiconductor detector: high spatial resolution, with response characteristics that must be considered."},{"id":"Q460","lec":3,"q":"Write the equations and SI units for exposure and absorbed dose, identifying the measured numerator in each.","a":"Exposure: X = dQ/dm (C/kg); dQ is the absolute charge of ions of one sign produced in air; dm is the mass of air.\nAbsorbed dose: D = dε̄D/dm (Gy = J/kg); dε̄D is the mean energy imparted to matter; dm is the mass of that matter."},{"id":"Q432","lec":4,"q":"Describe the simplified mitochondrial apoptosis sequence from pro-death activation to cellular dismantling.","a":"Cellular stress activates BAX/BAK, causing cytochrome c release from mitochondria. This activates caspases, which carry out controlled cellular dismantling during apoptosis."},{"id":"Q434","lec":4,"q":"Distinguish ATM-associated signaling from ATR-associated signaling and explain their common purpose.","a":"ATM is commonly activated by DNA double-strand breaks; ATR responds mainly to replication stress. Both coordinate cell-cycle checkpoints and the DNA damage response."},{"id":"Q436","lec":4,"q":"Identify two checkpoint locations and describe what damage-related delay at each accomplishes.","a":"G1/S checkpoint: delays DNA replication to allow damage assessment and repair.\nG2/M checkpoint: delays cell division when DNA damage remains.\nThe intra-S checkpoint also monitors DNA copying."},{"id":"Q437","lec":4,"q":"Explain how oxidative injury to mitochondrial DNA and membrane lipids can influence different aspects of cell function.","a":"Mitochondrial DNA damage may affect ATP production and cellular stress signaling. Lipid peroxidation in the cell membrane may alter membrane permeability and receptor signaling."},{"id":"Q406","lec":5,"q":"Explain how sustained proliferative signaling and resistance to cell death can have complementary effects on a tumor population.","a":"Sustained proliferative signaling increases cell growth and division. Resistance to cell death reduces loss of cells. Together they support expansion and survival of the tumor population."},{"id":"Q433","lec":5,"q":"Explain initiation, clonal expansion and progression in the multistep model of carcinogenesis.","a":"Initiation: a heritable cellular alteration.\nClonal expansion: proliferation of altered cells with a selective advantage.\nProgression: accumulation of further changes favoring malignant behavior."},{"id":"Q461","lec":5,"q":"Explain the functional difference between an activated oncogene, a lost tumor suppressor and a defective DNA-repair gene.","a":"Activated oncogene: increases growth signaling.\nLoss of a tumor suppressor: removes growth restraints.\nDefective DNA-repair gene: impairs repair and increases genomic instability."},{"id":"Q405","lec":6,"q":"Explain the distinct purpose of GTV, CTV, ITV and PTV.","a":"GTV: gross demonstrable disease.\nCTV: clinical extent including possible microscopic spread.\nITV: accounts for relevant internal motion.\nPTV: accounts for setup and other geometric uncertainties."},{"id":"Q424","lec":6,"q":"Identify three independent categories of error that cannot be excluded by a satisfactory machine-output check alone.","a":"1. Incorrect patient identification or prescription.\n2. Errors in target delineation or treatment planning.\n3. Errors in patient setup or internal anatomy.\nCorrect output alone does not rule out these errors."},{"id":"Q426","lec":6,"q":"Distinguish TCP and NTCP and identify two factors that influence each.","a":"TCP: probability of local tumor control; influenced by tumor burden and dose distribution.\nNTCP: probability of a specified normal-tissue complication; influenced by irradiated organ volume and dose distribution."},{"id":"Q462","lec":6,"q":"Define curative, adjuvant and palliative treatment intent.","a":"Curative: aims to eradicate disease.\nAdjuvant: reduces recurrence risk after another treatment.\nPalliative: relieves symptoms such as pain or bleeding."},{"id":"Q409","lec":7,"q":"Differentiate the functions of jaws, MLC and transmission monitor chamber.","a":"Jaws: define rectangular field boundaries.\nMLC: shapes irregular fields and modulates fluence.\nTransmission monitor chamber: monitors beam output, supports termination and monitors beam symmetry."},{"id":"Q411","lec":7,"q":"Describe the roles of the electron gun, RF source, waveguide and photon target.","a":"Electron gun: produces and injects electrons.\nRF source: supplies microwave energy.\nWaveguide: accelerates electrons.\nPhoton target: converts electron kinetic energy into bremsstrahlung photons."},{"id":"Q446","lec":7,"q":"Distinguish the purpose of a photon flattening filter from an electron scattering foil or scanning system.","a":"A photon flattening filter compensates for the forward-peaked fluence to produce a relatively flat reference profile. An electron scattering foil or scanning system broadens the electron beam."},{"id":"Q429","lec":8,"q":"Explain why D95%, V20Gy, HI and Paddick CI provide complementary rather than interchangeable information.","a":"D95%: dose received by at least 95% of the structure.\nV20Gy: volume receiving at least 20 Gy.\nHI = (D2% − D98%)/D50%: dose uniformity within the target.\nPaddick CI: conformity of the prescription isodose volume to the target. Each measures a different aspect of the plan."},{"id":"Q435","lec":8,"q":"Explain how slice thickness, mAs and kVp each influence CT information used in radiotherapy.","a":"Slice thickness affects voxel sampling and spatial resolution. mAs influences quantum noise. kVp affects attenuation contrast and CT-number calibration. A consistent CT protocol is required."},{"id":"Q441","lec":8,"q":"State the approximate HU values for air and water and explain what HU represents.","a":"Water ≈ 0 HU; air ≈ −1000 HU.\nHU = 1000(μ − μwater)/μwater. It describes relative linear attenuation at CT imaging energies, not electron density directly."},{"id":"Q458","lec":8,"q":"Differentiate rigid and deformable registration and state one reason why registration accuracy must be inspected.","a":"Rigid registration uses translation and rotation. Deformable registration estimates local anatomical changes. Registration must be inspected using anatomical landmarks and the target region to avoid incorrect alignment."}],
+L=['Introduction to Radiation Therapy','Radiation Biology','Exposure and Absorbed Dose','Radiation Interactions with Human Cells','Free Radicals and Cancer','Principles of Radiation Therapy','Radiation Sources and Treatment Machines','Radiotherapy Simulation and Treatment Planning'],
+KEY='radiotherapy_arena_pro_v3',
+$=s=>document.querySelector(s),
+app=$('#app');
+
+let old={};try{old=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let D=old.v4||{err:{},known:{},ses:null,set:{sound:true,fx:true,vib:true},hist:[]},clock;
+if(!old.v4){Object.assign(D.known,old.known);for(const id in old.wrongLog||{})D.err[id]={n:old.wrongLog[id],done:false}}
+let S=null;
+const save=()=>{D.ses=S||D.ses;try{localStorage.setItem(KEY,JSON.stringify({...old,v4:D}))}catch(e){}};
+const byId=id=>Q.find(q=>q.id===id),mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const lines=s=>s.split('|');
+
+/* ================= شخصية صفاء المخصصة =================
+   ملاحظة لـ GitHub: إذا خليت صورك بنفس المجلد ويه index.html باسم:
+   - safa-idle.png   (صورة صفاء واقف مفرغة)
+   - safa-celebrate.png (صورة صفاء يحتفل مفرغة)
+   الكود راح يستخدمهن تلقائياً! وإذا ما لگاهن أو كنت تجرب الملف مباشرة،
+   راح يشغّل شخصية صفاء المرسومة (SVG) بالبدلة الرمادية والملامح المرتبة بدون أي خلفية بيضاء.
+*/
+
+const SAFA_EMBEDDED = {
+  idleGif: '1000012658.gif',
+  celImg: '1000012659.jpg',
+  celGif1: '1000012661.gif',
+  celGif2: '1000012660.gif'
+};
+
+const SAFA_FILES = {
+  idle: SAFA_EMBEDDED.idleGif,
+  celebrate: SAFA_EMBEDDED.celImg,
+  celGif1: SAFA_EMBEDDED.celGif1,
+  celGif2: SAFA_EMBEDDED.celGif2
+};
+const SAFA_CUSTOM = { idle: null, celebrate: null };
+
+
+function safaSVG(isCelebrate=false){
+  // بدلة رمادية، قميص أسود، ربطة عنق، شعر مسرّح ولحية خفيفة تطابق صفاء
+  return `<svg viewBox="-60 -110 120 135" aria-label="صفاء">
+    <ellipse cx="0" cy="4" rx="28" ry="7" fill="#0005"/>
+    <g class="body">
+      <g class="leg l0"><path d="M-11 -26 V-3" stroke="#5b6370" stroke-width="14" stroke-linecap="round"/><ellipse cx="-13" cy="-2" rx="11" ry="6" fill="#18181b"/></g>
+      <g class="leg l1"><path d="M11 -26 V-3" stroke="#5b6370" stroke-width="14" stroke-linecap="round"/><ellipse cx="13" cy="-2" rx="11" ry="6" fill="#18181b"/></g>
+      <!-- السترة الرمادية والقميص الأسود والربطة -->
+      <rect x="-20" y="-56" width="40" height="34" rx="9" fill="#8b94a3" stroke="#475569" stroke-width="2"/>
+      <polygon points="-8,-56 8,-56 0,-32" fill="#1e1b2e"/>
+      <polygon points="-2.5,-54 2.5,-54 4,-34 0,-29 -4,-34" fill="#334155"/>
+      <circle cx="-1" cy="-35" r="2" fill="#0f172a"/>
+      <!-- اليد اليسرى -->
+      <g class="arm al arm-l" transform="translate(-20 -48)">
+        <path d="M0 0 Q-12 8 -14 22" fill="none" stroke="#8b94a3" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="-14" cy="24" r="6.5" fill="#e5b085"/>
+      </g>
+      <!-- اليد اليمنى -->
+      <g class="arm ar arm-r" transform="translate(20 -48)">
+        <path d="M0 0 Q12 8 14 22" fill="none" stroke="#8b94a3" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="14" cy="24" r="6.5" fill="#e5b085"/>
+      </g>
+      <!-- الرأس (مفصول داخل مجموعة لتفعيل حركة الملل والالتفات) -->
+      <g class="safa-head">
+        <circle cx="0" cy="-76" r="24" fill="#e8b892" stroke="#c68d63" stroke-width="1.5"/>
+        <!-- الشعر المسرّح لفوق -->
+        <path d="M-24 -80 C-26 -108 26 -108 24 -80 Q10 -94 -24 -80 Z" fill="#1f1f24"/>
+        <path d="M-18 -94 Q0 -106 20 -92" fill="none" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+        <!-- الحواجب والعيون -->
+        <path d="M-13 -82 Q-8 -85 -4 -82" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M4 -82 Q8 -85 13 -82" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="-8.5" cy="-76" r="3.4" fill="#18181b"/>
+        <circle cx="8.5" cy="-76" r="3.4" fill="#18181b"/>
+        <circle cx="-7.5" cy="-77" r="1.1" fill="#fff"/>
+        <circle cx="9.5" cy="-77" r="1.1" fill="#fff"/>
+        <!-- اللحية الخفيفة والابتسامة -->
+        <path d="M-18 -64 Q0 -52 18 -64 Q15 -50 0 -50 Q-15 -50 -18 -64 Z" fill="#27272a" opacity=".68"/>
+        ${isCelebrate
+          ? `<path d="M-10 -67 Q0 -51 10 -67 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>`
+          : `<path class="smile" d="M-8 -66 Q0 -59 8 -66" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+             <path class="laugh" d="M-10 -67 Q0 -51 10 -67 Z" fill="#fff" stroke="#18181b" stroke-width="1.5"/>`
+        }
+      </g>
+    </g>
+  </svg>`;
+}
+
+/* 8 سيناريوهات احتفال لصفاء — تتبدل تلقائياً بدون تكرار! */
+const SAFA_FX_POOL = [
+  { id:'fx-siuuu',    label:'SIUUU! على طريقة الدون! ⚽🔥', isCeleb:true,  ms:3200, notes:[523,659,784,1047,1319] },
+  { id:'fx-messi',    label:'هيبة ميسي.. إجابة للسماء! 🐐✨', isCeleb:true,  ms:3200, notes:[440,554,659,880] },
+  { id:'fx-monkey',   label:'احتفال المونكي المجنون! 🐒🎉',   isCeleb:true,  ms:3100, notes:[600,800,650,900,1100] },
+  { id:'fx-flip',     label:'شقلبة نينجا هوائية! 🤸‍♂️⚡',     isCeleb:true,  ms:3000, notes:[392,523,784,1047] },
+  { id:'fx-sharmdan', label:'رقصة الشرمدان + باي باي! 🕺👋', isCeleb:true,  ms:3400, notes:[523,587,659,784,659,1047] },
+  { id:'fx-hero',     label:'هبوط الأبطال! 🦸‍♂️💥',            isCeleb:true,  ms:3100, notes:[330,440,659,880] },
+  { id:'fx-bye',      label:'عاشت إيدك.. باي باي! 👋😄',      isCeleb:false, ms:2900, notes:[523,659,523] },
+  { id:'fx-dance',    label:'دبكة الإشعاع! 🕺🔥',            isCeleb:true,  ms:3100, notes:[494,587,740,988] }
+];
+let safaDeck = [];
+let safaTimer = null;
+
+function pickNextSafaFX(){
+  if(!safaDeck.length) safaDeck = mix([...SAFA_FX_POOL]);
+  return safaDeck.pop();
+}
+
+function getSafaVisual(isCeleb){
+  const custom = isCeleb ? (SAFA_CUSTOM.celebrate || SAFA_CUSTOM.idle) : SAFA_CUSTOM.idle;
+  if(custom) return `<img class="safa-sprite-img" src="${custom}" alt="صفاء" onerror="this.style.display='none'">`;
+  const file = isCeleb ? SAFA_FILES.celebrate : SAFA_FILES.idle;
+  // يحاول تحميل safa-celebrate.png أو safa-idle.png إن وجدت على GitHub، وإلا يعرض SVG فوراً بدون كسر الصورة
+  return `<img class="safa-sprite-img" src="${file}" alt="صفاء" onerror="this.outerHTML=safaSVG(${isCeleb})">`;
+}
+
+function runSafaCelebration(customText='', forceLevel=null){
+  if(!D.set.fx) return;
+  clearTimeout(safaTimer);
+  const ov = $('#safa-overlay');
+  const fx = forceLevel === 3 ? SAFA_FX_POOL[0] : pickNextSafaFX();
+  ov.className = 'active ' + fx.id;
+  ov.innerHTML = `
+    <div class="safa-actor">${getSafaVisual(fx.isCeleb)}</div>
+    <div class="safa-badge">${customText || fx.label}</div>
+    <button class="safa-skip" onclick="stopSafaCelebration()">تخطي الاحتفال ✕</button>
+  `;
+  beep(fx.notes);
+  burst(innerWidth/2, innerHeight*.38, forceLevel!==null?130:55, forceLevel>1);
+  safaTimer = setTimeout(stopSafaCelebration, fx.ms);
+}
+
+function stopSafaCelebration(){
+  clearTimeout(safaTimer);
+  const ov = $('#safa-overlay');
+  if(!ov) return;
+  ov.className = '';
+  ov.innerHTML = '';
+}
+
+function uploadSafaImage(kind, file){
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = () => { SAFA_CUSTOM[kind] = r.result; party(kind==='idle'?'تم تركيب صورة صفاء (الوقوف) ✅':'تم تركيب صورة صفاء (الاحتفال) ✅'); };
+  r.readAsDataURL(file);
+}
+
+/* ================= أصوات وتأثيرات وملف الأسئلة الأصلي ================= */
+const FLIP=lines("ها بشر؟ وصلت لو بعدك؟|يلا، تكدر لها|بعدك لهسه جاي تقلب؟|البطاقة داخت وياك|قلبها قلب، الجواب مو هنا|شدتسوي؟ تشوي كباب؟|عصّر مخك شوية|الجواب براسك مو بالبطاقة|لا تباوع، ماكو غش|يمعود فكّر وعوف الكلب|هاي شبيك متوهّس؟|ترى القنبلة تباوع عليك|دكتور أحمد سمع بالقلبة|خليها ببالك، إنت گدها|نَفَس عميق وارجع|المعلومة على طرف لسانك|لو تقلب لباچر ما يطلع|حبيبي هاي مو عروگ|اشتغل يا عبقري الأشعة|تذكّر المحاضرة، مو القهوة|عقلك يگول: دقيقة بس|هسه تجيك، لا تستعجل|إي إي، دوّر زين|صار عدنا رياضة أصابع|البطاقة تگول: كافي حبيبي|ماكو شي جديد هنا، بس أنا|لا تخاف، السؤال ما يعض|يا ساتر على هالحيرة|جرّب تذكر أول كلمة بالجواب|إنت قاري هذا، أدري بيك|ثقتك وين راحت؟|ركّز، الباقي تفاصيل|مو وكت السرحان|شد الحزام وكمّل|گوم عليها يا سبع|هاي مال أبطال، وإنت منهم|راح تنحسب عليك تمرين|الإشعاع وصل، وإنت بعدك|فكّرها بالعربي وگولها بالإنكليزي|اللي يصبر ينال الدرجة");
+const OPEN=lines("ولك|يمعود|عيني|حبيبي|يا بطل|يا دكتور المستقبل|أغاتي|خويه|يا ورد|ها يابه|يا نجم|كافي عاد|بشرفك|يا مهندس القلبات"),TAIL=lines("جاوب وخلصنا|مخك يشتغل، انتظره|لا تستسلم هسه|القلب ما ينفع، التفكير ينفع|گلبي وياك بس جواب ماكو|شوية وتطلع|دوخت البطاقة المسكينة|إنت أقوى من هالسؤال|وين سرحت؟|يلا قرّر|ترى الوقت يمشي|خلّي عندك ثقة");
+let used=new Set();
+function phrase(){for(let i=0;i<300;i++){const t=S.flips<=FLIP.length&&!i?mix(FLIP).find(x=>!used.has(x)):mix(OPEN)[0]+'، '+mix(TAIL)[0];if(t&&!used.has(t)){used.add(t);S.used=[...used];return t}}used.clear();return FLIP[0]}
+let ac;function beep(f){if(!D.set.sound)return;try{ac=ac||new AudioContext();ac.resume();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.frequency.value=h;o.type='triangle';g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
+const cv=$('#cv'),cx=cv.getContext('2d');let P=[],run=false;
+function burst(x,y,n,rain){if(!D.set.fx)return;cv.width=innerWidth;cv.height=innerHeight;while(n--)P.push({x:rain?Math.random()*innerWidth:x,y:rain?-Math.random()*300:y,u:Math.random()*14-7,v:rain?2+Math.random()*4:Math.random()*-12,l:100,c:`hsl(${Math.random()*360} 95% 60%)`,s:4+Math.random()*9});if(!run){run=true;draw()}}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>--p.l>0);for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.22;p.u*=.98;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s*(.4+Math.abs(Math.sin(p.l/6))))}if(P.length)requestAnimationFrame(draw);else run=false}
+function fly(html,frames,ms,css){const e=document.createElement('div');e.className='fx';e.innerHTML=html;e.style.cssText=css||'top:35%;left:0;right:0';document.body.append(e);e.animate(frames,{duration:ms,easing:'cubic-bezier(.3,.8,.4,1)',fill:'both'});setTimeout(()=>e.remove(),ms)}
+const PLANE='<svg width="150" height="70" viewBox="0 0 150 70"><path d="M5 12h16l18 20h38L58 2h18l34 30h24q14 4 0 12H92L70 68H54l12-24H30Q10 40 5 12" fill="#fff" stroke="#b4235f" stroke-width="3"/></svg>';
+
+function home(){clearInterval(clock);document.querySelectorAll('.stage,.drop').forEach(e=>e.remove());stopSafaCelebration();S=null;const n=Object.values(D.err).filter(e=>!e.done).length;
+app.innerHTML=`<h1>حلبة الإشعاع</h1><p>متقن ${Object.keys(D.known).length} من ${Q.length} · صفاء ينتظرك بخريطة الجزر</p>
+${D.ses?'<button class="mode y" onclick="S=D.ses;used=new Set(S.used);show()">كمّل جولتك</button>':''}
+<button class="mode adv" onclick="sea()">مغامرة الجزر 3D<small>كمّل كل جزيرة حتى يمشي صفاء للي بعدها</small></button>
+<button class="mode r" onclick="pick('exam')">الامتحان والتحدي<small>جاوب بذهنك وقيّم نفسك</small></button>
+<button class="mode g" onclick="pick('study')">وضع القراءة<small>راجع الأجوبة ثم ادخل الامتحان الحقيقي</small></button>
+<button class="mode" onclick="pick('review')">ساحة المراجعة (${n})<small>امتحن بس اللي ما عرفته</small></button>
+<button class="mode" onclick="errors()">ملف أخطائي (${Object.keys(D.err).length})<small>حدّد، راجع، احذف</small></button>
+<div class="safa-panel">
+  <b>🎭 صور صفاء للخريطة (اختياري):</b>
+  <div class="row">
+    
+    <button onclick="$('#upIdle').click()">ارفع safa-idle.png</button>
+    <button onclick="$('#upCel').click()">ارفع safa-celebrate.png</button>
+  </div>
+  <input id="upIdle" type="file" accept="image/*" hidden onchange="uploadSafaImage('idle',this.files[0])">
+  <input id="upCel" type="file" accept="image/*" hidden onchange="uploadSafaImage('celebrate',this.files[0])">
+</div>
+<div class="row">${[['sound','الصوت'],['fx','الحركات'],['vib','الاهتزاز']].map(([k,t])=>`<button onclick="D.set.${k}=!D.set.${k};save();home()">${t} ${D.set[k]?'✓':'✕'}</button>`).join('')}</div>
+<div class="row"><button onclick="$('#f').click()">استعادة نسخة</button></div>
+<input id="f" type="file" hidden onchange="restore(this.files[0])">${D.hist.slice(0,5).map(h=>`<div class="item">${h.d}: ${h.ok} من ${h.n}</div>`).join('')}`}
+
+const card=(id,extra='')=>{const e=D.err[id],q=byId(id);return `<label class="item"><input type="checkbox" class="${extra}" value="${id}"> المحاضرة ${q.lec} ${e.done?'<b>✓ تمت مراجعته</b>':'<b>● ما كنت أعرفه</b>'} · أخطاء ${e.n}<p><b>${q.q}</b></p><details><summary>الجواب</summary><p>${q.a}</p></details></label>`};
+const checked=c=>[...document.querySelectorAll(c+':checked')].map(x=>x.value);
+function begin(mode){const lec=checked('.lc').map(Number),inc=$('#inc')?.checked,extra=checked('.dn');let ids=mode==='review'?Object.keys(D.err).filter(i=>extra.includes(i)||lec.includes(byId(i).lec)&&(inc||!D.err[i].done)).sort((a,b)=>byId(a).lec-byId(b).lec):mix(Q.filter(q=>lec.includes(q.lec)).map(q=>q.id));if(!ids.length)return fly('ماكو أسئلة بهالاختيار',[{opacity:1},{opacity:0}],1600);start(mode,ids,+$('#tm').value)}
+function mark(id){const e=D.err[id]||{n:0};D.err[id]={n:e.n+1,done:false};delete D.known[id]}
+function skip(){const id=S.ids[S.i];if(!S.skipped.includes(id)){S.skipped.push(id);S.ids.push(id)}party('نرجعلها بعدين');next()}
+function addReview(){mark(S.ids[S.i]);party('راح للمراجعة');next()}
+function errors(){const ids=Object.keys(D.err).sort((a,b)=>byId(a).lec-byId(b).lec);app.innerHTML=`<button onclick="home()">رجوع للرئيسية</button><h2>ملف أخطائي</h2><div class="row"><button onclick="document.querySelectorAll('.er').forEach(x=>x.checked=!x.checked)">عكس التحديد</button><button class="r" onclick="del()">حذف المحدد</button></div>${ids.map(i=>card(i,'er')).join('')||'<p>الملف فارغ.</p>'}`}
+function pdf(){const ids=checked('.er');if(!ids.length)return party('حدد سؤال أولاً');$('#print').innerHTML='<h2>ملف أخطائي</h2>'+ids.map(i=>`<article><h3>Lecture ${byId(i).lec}: ${byId(i).q}</h3><p>${byId(i).a}</p></article>`).join('');print()}
+function del(){const ids=checked('.er');if(!ids.length)return;if(Date.now()-(del.t||0)>3000){del.t=Date.now();return party(`اضغط حذف مرة ثانية حتى تحذف ${ids.length}`)}del.t=0;{ids.forEach(i=>delete D.err[i]);save();errors()}}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='arena-backup.json';a.click()}
+async function restore(f){try{const x=JSON.parse(await f.text()),d=x.v4||x;if(!d.err||!d.set)throw 0;D=d;save();home()}catch(e){party('الملف ما صالح')}}
+
+const TIERS=[{at:3,t:'ثلاثية!',w:lines('كفو، ثلاثة على السريع!|بديت تسخن!|هذا الحچي!')},{at:5,t:'طيارة الغثّة!',w:lines('خمسة! الغثّة طارت!|عاشت إيدك يا سبع!|دمّرتها تدمير!')},{at:7,t:'نار وشرار!',w:lines('سبعة! منو يوگفك؟|المحاضرة صارت إلك!')},{at:10,t:'أسطورة الحلبة!',w:lines('عشرة كاملة، تاج راسنا!|دكتور وربّ الكعبة!')}];
+function party(text){const e=document.createElement('div');e.className='toast';e.textContent=text;document.querySelectorAll('.toast').forEach(x=>x.remove());document.body.append(e);setTimeout(()=>e.remove(),2200)}
+function pop(t){document.querySelectorAll('.drop').forEach(e=>e.remove());const e=document.createElement('div');e.className='drop';e.innerHTML=t;document.body.append(e);setTimeout(()=>e.remove(),1900)}
+
+function banner(title,word,level){
+  if(!D.set.fx)return;
+  document.querySelectorAll('.stage').forEach(e=>e.remove());
+  const e=document.createElement('div');e.className='stage'+(level>1?' l3':'');
+  e.innerHTML=(level===1?`<div class="plane">${PLANE}<i>${title}</i></div>`:'')+`<div class="banner"><b>${title}</b><span>${word}</span></div>`;
+  e.onclick=()=>e.remove();document.body.append(e);setTimeout(()=>e.remove(),level===1?3200:2400);
+  beep([523,659,784,1047]);burst(innerWidth/2,innerHeight*.38,level>1?130:70,level>1);
+}
+function celebrate(level,n,adv){
+  if(!D.set.fx)return;
+  const c=TIERS[level];
+  if(adv)runSafaCelebration(`${c.t} (COMBO ×${n})`, level);
+  else banner(c.t,`${take(c.w)} (COMBO ×${n})`,level);
+}
+
+function pick(mode){const rv=mode==='review',ids=rv?Object.keys(D.err):Q.map(q=>q.id);app.innerHTML=`<button onclick="home()">رجوع للرئيسية</button><h2>${rv?'ساحة المراجعة':mode==='exam'?'اختار المراحل':'وضع القراءة'}</h2><div class="tiles">${L.map((n,i)=>{const c=ids.filter(x=>byId(x).lec===i+1&&!(rv&&D.err[x].done)).length;return `<label class="tile"><input type="checkbox" class="lc" value="${i+1}" ${c?'checked':''}><span><b>${i+1}</b>${c} سؤال</span></label>`}).join('')}</div><div class="row"><button onclick="document.querySelectorAll('.lc').forEach(x=>x.checked=true)">الكل</button><button onclick="document.querySelectorAll('.lc').forEach(x=>x.checked=false)">ولا واحد</button></div>${rv?'<label class="item"><input type="checkbox" id="inc"> ضم اللي تمت مراجعتها</label>':''}<select id="tm"><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="120">دقيقتان</option><option value="0">بدون وقت</option></select><div class="row"><button class="y" onclick="begin('${mode}')">ابدأ اللعب</button></div>${rv?'<h2>تمت مراجعتها</h2>'+(ids.filter(x=>D.err[x].done).map(x=>card(x,'dn')).join('')||'<p>بعد ماكو.</p>'):''}`}
+function start(mode,ids,t){used=new Set();S={mode,ids:[...ids],n:ids.length,i:0,ok:0,xp:0,streak:0,miss:{},face:false,limit:t,left:t,flips:0,said:null,skipped:[],used:[],msg:''};show()}
+function show(){clearInterval(clock);if(S.i>=S.ids.length)return finish();const q=byId(S.ids[S.i]),study=S.mode==='study',open=study?S.face:S.said!==null,back=!study&&S.face&&!open;
+app.innerHTML=`<div class="hud"><button onclick="save();home()">خروج</button><span>XP<b>${S.xp||0}</b></span><span>COMBO<b>×${S.streak||0}</b></span><span>وقت<b id="t">${S.limit&&!study?Math.ceil(S.left):'∞'}</b></span><button onclick="save();errors()">أخطائي<b>${Object.keys(D.err).length}</b></button></div><div class="bar"><i style="width:${S.i/S.ids.length*100}%"></i></div>
+<div id="card" class="${back?'back':''}">${back?`<div id="phrase">${S.msg}</div><small>اضغط حتى ترجع للسؤال</small>`:`<small>المحاضرة ${q.lec} · سؤال ${S.i+1} من ${S.ids.length}</small><div class="en q">${q.q}</div>${open?`<div class="en a">${q.a}</div>`:''}`}</div>
+<div class="row">${study?`<button onclick="addReview()">ضيفه للمراجعة</button><button class="g" onclick="next()">التالي</button>`:S.said===null?`<button class="r" onclick="say(false)">ما أعرفه</button><button onclick="skip()">تخطي ↑</button><button class="g" onclick="say(true)">أعرفه</button>`:S.said?`<button class="r" onclick="grade(false)">طلعت غلط</button><button class="g" onclick="grade(true)">صح، التالي</button>`:`<button onclick="grade(true)">دست بالغلط، أعرفه</button><button class="y" onclick="grade(false)">التالي</button>`}</div>`;
+swipe($('#card'));if(S.limit&&!study&&S.said===null){let last=Date.now();clock=setInterval(()=>{const n=Date.now();if(!document.hidden&&!$('#safa-overlay.active')&&!$('.stage'))S.left-=(n-last)/1000;last=n;const t=$('#t');if(t)t.textContent=Math.max(0,Math.ceil(S.left));if(S.left<=0){say(false);party('خلص الوقت')}},250)}save()}
+function tap(){const c=$('#card');if(S.busy||(S.mode!=='study'&&S.said!==null))return;S.busy=true;beep([420,620]);c.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)'}],{duration:180,fill:'forwards'});setTimeout(()=>{S.busy=false;S.face=!S.face;if(S.face&&S.mode!=='study'){S.flips++;S.msg=phrase()}show();$('#card').animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0) scale(1.04)'},{transform:'none'}],{duration:320});if(S.face&&S.flips>3&&S.mode!=='study')$('#phrase').classList.add('wob')},180)}
+function swipe(c){let x,y,on=false;const R=$('#aR'),G=$('#aL'),U=$('#aU');
+const down=(a,b)=>{x=a;y=b;on=true},move=(a,b)=>{if(!on)return;const dx=a-x,dy=b-y;c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/20}deg)`;R.style.opacity=Math.max(0,Math.min(.95,dx/110));G.style.opacity=Math.max(0,Math.min(.95,-dx/110));U.style.opacity=S.said===null&&S.mode!=='study'&&-dy>Math.abs(dx)?Math.min(.95,-dy/100):0},up=(a,b)=>{if(!on)return;on=false;c.style.transform='';R.style.opacity=G.style.opacity=U.style.opacity=0;const dx=a-x,dy=b-y;if(Math.hypot(dx,dy)<12)return tap();const side=Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy);if(S.mode==='study'){if(side)next()}else if(side)S.said===null?say(dx>0):grade(dx>0);else if(dy<-70&&S.said===null)skip()};
+c.ontouchstart=e=>down(e.touches[0].clientX,e.touches[0].clientY);c.ontouchmove=e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)};c.ontouchend=e=>{e.preventDefault();up(e.changedTouches[0].clientX,e.changedTouches[0].clientY)};c.ontouchcancel=()=>{on=false;c.style.transform='';R.style.opacity=G.style.opacity=U.style.opacity=0};
+c.onmousedown=e=>{down(e.clientX,e.clientY);onmousemove=v=>move(v.clientX,v.clientY);onmouseup=v=>{onmousemove=onmouseup=null;up(v.clientX,v.clientY)}}}
+function say(v){if(S.said!==null)return;const id=S.ids[S.i];S.said=v;S.face=false;if(!v){S.prev={e:D.err[id],k:D.known[id]};mark(id);S.streak=0;if(D.set.vib)navigator.vibrate?.([80,40,80]);beep([300,200])}else beep([523,784]);show()}
+function grade(ok){
+  const id=S.ids[S.i];
+  if(ok){
+    if(S.said===false){const p=S.prev;p.e?D.err[id]=p.e:delete D.err[id]}
+    const first=!S.miss[id];if(first)S.ok++;D.known[id]=1;
+    if(S.mode==='review'&&D.err[id])D.err[id].done=true;
+    S.streak++;S.lose=0;if(S.mode==='adv')D.map[id]=1;
+    const gain=100+Math.min(S.streak-1,9)*20;S.xp+=gain;
+    const adv=S.mode==='adv',sk=S.streak,lv=TIERS.findIndex(t=>t.at===sk);
+    next();
+    if(lv>=0) celebrate(lv,sk,adv);
+    else if(sk>10&&sk%5===0) celebrate(3,sk,adv);
+    else if(adv) runSafaCelebration(`+${gain} XP · ${take(sk>1?COMBO:OK)}`);
+    else { pop(`${take(sk>1?COMBO:OK)}<br>+${gain} XP`); beep([659,988]); burst(innerWidth/2,innerHeight*.3,35); }
+    return;
+  }
+  if(S.said!==false)mark(id);S.streak=0;S.lose=(S.lose||0)+1;S.miss[id]=(S.miss[id]||0)+1;
+  const again=S.miss[id]<3;if(again)S.ids.push(id);
+  party(again?take(S.lose>3?SOFT:S.lose>1?LOSE:S.miss[id]>1?SOFT:NO)+' · يرجعلك بعدين':'ثلاث مرات، خلص. محفوظ بملف أخطائك');
+  next();
+}
+function next(){S.i++;S.said=null;S.face=false;S.flips=0;S.msg='';S.left=S.limit;show()}
+function finish(){const s=S;S=D.ses=null;if(s.mode!=='study')D.hist.unshift({d:new Date().toLocaleDateString('ar-IQ'),ok:s.ok,n:s.n});save();const good=s.mode!=='study'&&s.ok/s.n>=.5;if(good)banner('ألف مبروك!','خلصت الجولة! 🏆',3);app.innerHTML=s.mode==='study'?`<h1>هسه الجد</h1><button class="mode y" id="go">ابدأ الامتحان الحقيقي</button><button class="mode" onclick="home()">الرئيسية</button>`:`<h1>${good?'خلصت المرحلة!':'انتهت الجولة'}</h1><h2>${s.ok} من ${s.n} من أول محاولة · ${s.xp} XP</h2><button class="mode" onclick="errors()">ملف أخطائي</button><button class="mode y" onclick="home()">الرئيسية</button>`;if($('#go'))$('#go').onclick=()=>start('exam',mix([...new Set(s.ids)]),60)}
+
+const OK=lines('الله أكبر!|خوش، بطل عمي!|والله بطل!|عاشت إيدك عمو!|عاشت الأيادي!|أينشتاين ما يوصل لك!|استمر يا وحش!|سبع!|كفو والله!|هذا الحچي!|عاشت خلاياك العصبية!|الـ Linear Accelerator منبهر!|مخك شغال Nuclear Power!|دكتور أحمد فخور بيك!|إجابة Isocenter، بالنص تماماً!'),
+NO=lines('يله غطو غطو|ها ما دبرتها؟|شكبرك بعد تصير؟|الإشعاع أصاب كلشي إلا الجواب!|نحتاج نسويلك Re-planning!|صار عندنا Error بالـ System!|تحتاج Calibration عمي!|دكتور أحمد: وين كنت بالمحاضرة؟'),
+SOFT=lines('خيرها بغيرها!|مو مشكلة، تصير بأحسن العوائل!|لا تستسلم، بعدك بالبداية!|خذ نفس، إنت قريب|كل غلطة هسه درجة بالامتحان'),
+COMBO=lines('كومبو وحش!|وحش أس ألف!|شنو هالمستوى؟!|Critical Hit!|سلسلة ذهبية!|Nuclear Mode Activated!|وحش الفيزياء!|دكتور أحمد يصفق!'),
+LOSE=lines('انكسر الكومبو!|انتهت الأسطورة!|الـ Beam ضاع بالطريق!|الـ Target فلت منك!|صار خلل بالـ System!'),
+CLOCK=lines('بشر؟ تريد تخلص لو بعد؟|الساعة دا تركض!|الـ Half-life مال وقتك خلص|يلا قبل ما تنفجر!|قرّر هسه يا سبع!');
+const seen=new Set();
+function take(a){let f=a.filter(x=>!seen.has(x));if(!f.length){a.forEach(x=>seen.delete(x));f=a}const x=mix(f)[0];seen.add(x);return x}
+setInterval(()=>{if(!S||!S.limit||S.mode==='study'||S.said!==null)return;const t=$('#t');if(!t)return;const s=Math.ceil(S.left);t.parentNode.classList.toggle('alarm',s<=20);if([20,10,5].includes(s)&&S.warn!==S.i+':'+s){S.warn=S.i+':'+s;party('⏰ '+take(CLOCK));beep([880,880]);if(D.set.vib)navigator.vibrate?.(60)}},300);
+
+const show0=show;show=function(){show0();const b=$('.bar');if(!b||!S)return;const q=byId(S.ids[S.i]),all=[...new Set(S.ids)].filter(i=>byId(i).lec===q.lec);b.outerHTML=`<div class="trail">${all.map(i=>`<i class="${i===q.id?'now':S.ids.indexOf(i)<S.i&&!S.ids.slice(S.i).includes(i)?(S.miss[i]>2?'bad':'ok'):S.miss[i]?'bad':''}"></i>`).join('')}</div><small>تقدمك بالمحاضرة ${q.lec} · باقي ${S.ids.length-S.i} بالجولة</small>`};
+
+/* ================= مغامرة الجزر 2D + شخصية صفاء ================= */
+const inLec=n=>Q.filter(q=>q.lec===n),pct=n=>Math.round(inLec(n).filter(q=>D.map?.[q.id]).length/inLec(n).length*100),open_=n=>n===1||pct(n-1)===100;
+const PTS=[[90,1390],[265,1220],[105,1050],[260,880],[95,710],[265,540],[100,370],[255,215]];
+const stars=n=>{const m=inLec(n).reduce((a,q)=>a+(D.err[q.id]?.n||0),0);return m===0?3:m<=2?2:1};
+const STAR='M0-13 4-4 14-3 6 3 9 13 0 7-9 13-6 3-14-3-4-4Z';
+const curve=i=>{const[a,b]=PTS[i],[c,d]=PTS[i+1];return `M${a} ${b}C${a} ${b-110} ${c} ${d+110} ${c} ${d}`};
+let boredTimer = null;
+
+function resetBoredTimer(){
+  clearTimeout(boredTimer);
+  const h = $('#hero');
+  if(!h) return;
+  h.classList.remove('bored');
+  boredTimer = setTimeout(()=>{
+    const h2 = $('#hero');
+    if(h2 && !h2.classList.contains('walk') && !h2.classList.contains('cheer')) h2.classList.add('bored');
+  }, 6000); // بعد 6 ثواني بدون ضغط، صفاء يمل ويباوع يسرة ويمينة وفوق!
+}
+
+function sea(walkTo){
+  clearInterval(clock);clearTimeout(boredTimer);stopSafaCelebration();S=null;D.map=D.map||{};D.at=D.at||1;document.body.classList.add('sea');
+  const all=L.every((n,i)=>pct(i+1)===100);
+  app.innerHTML=`<button onclick="leave()">رجوع للرئيسية</button><h1>أرخبيل الإشعاع</h1><p>اضغط على الجزيرة. إذا تأخرت، صفاء راح يمل ويباوعلك!</p><svg id="map" viewBox="0 0 360 1480" direction="ltr"><defs><radialGradient id="grass" cx=".4" cy=".3"><stop stop-color="#a8ee6c"/><stop offset="1" stop-color="#36a94f"/></radialGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#48cae4"/><stop offset="1" stop-color="#0077b6"/></linearGradient><filter id="grey"><feColorMatrix type="saturate" values=".1"/></filter></defs><rect width="360" height="1480" rx="26" fill="url(#water)"/>
+${Array.from({length:45},(_,i)=>`<path class="wave" style="animation-delay:-${i%7*.4}s" d="M${(i*137)%320+10} ${(i*211)%1440+20}q7-7 14 0t14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>`).join('')}
+${PTS.slice(1).map((p,i)=>bridge(i)).join('')}
+<g transform="translate(180 80)"><circle r="55" fill="#fff3" class="wave"/><path d="M-28-38H28Q28 10 0 16Q-28 10-28-38M-28-30q-28 0-8 28l12 5M28-30q28 0 8 28l-12 5M-5 14h10v20H-5zM-22 34h44v12h-44z" fill="${all?'#ffd21f':'#c8d3dd'}" stroke="#a35a00" stroke-width="3"/></g>
+${PTS.map((p,i)=>island(i)).join('')}<g id="hero" pointer-events="none">${SAFA_CUSTOM.idle?`<image href="${SAFA_CUSTOM.idle.replace(/"/g,'&quot;')}" x="-48" y="-128" width="96" height="136" preserveAspectRatio="xMidYMid meet"/>`:safaSVG(false).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g></svg>`;
+  const h=$('#hero'),to=walkTo||D.at,put=(x,y,s=1)=>h.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);
+  $('#map').onclick = resetBoredTimer;
+  if(!walkTo){put(PTS[to-1][0],PTS[to-1][1]);h.classList.add('idle');h.scrollIntoView({block:'center'});resetBoredTimer();return}
+  const path=$('#br'+(walkTo-2)),len=path.getTotalLength();put(...PTS[walkTo-2]);h.scrollIntoView({block:'center'});h.classList.add('walk');let t0;
+  const step=now=>{if(!h.isConnected)return;t0=t0||now;const k=Math.min(1,(now-t0)/4200),e=(1-Math.cos(Math.PI*k))/2,p=path.getPointAtLength(len*e);put(p.x,p.y-Math.abs(Math.sin(e*40))*5);h.scrollIntoView({block:'center'});if(k<1)return requestAnimationFrame(step);h.classList.remove('walk');h.classList.add('cheer');D.at=walkTo;save();runSafaCelebration('🏝️ انفتحت الجزيرة '+walkTo+'! كفو!', 2);resetBoredTimer()};requestAnimationFrame(step);
+}
+function leave(){clearTimeout(boredTimer);document.body.classList.remove('sea');home()}
+function voyage(n){D.map=D.map||{};if(!open_(n))return party('🔒 كمّل الجزيرة '+(n-1)+' أول');D.at=n;const all=inLec(n).map(q=>q.id),rest=all.filter(i=>!D.map[i]);start('adv',mix(rest.length?rest:all),60);S.lec=n}
+const finish0=finish;finish=function(){if(S.mode!=='adv')return finish0();const n=S.lec,p=pct(n);S=D.ses=null;save();if(p<100){sea();return party(`وصلت ${p}% — ارجع للجزيرة وكمّل الباقي`)}burst(0,0,220,1);beep([523,659,784,1047,1319]);if(n<8&&D.at<=n)sea(n+1);else{sea();runSafaCelebration(n===8?'👑 ملك الأرخبيل!':'🏆 الجزيرة كاملة!', 3)}};
+
+let last=null;
+const say1=say;say=function(v){if(!S||S.said!==null)return;last={s:JSON.stringify(S),d:JSON.stringify(D),at:S.ids};say1(v);if(v)grade(true)};
+const start1=start;start=function(...a){last=null;start1(...a)};
+function undo(){S=JSON.parse(last.s);D=JSON.parse(last.d);last=null;stopSafaCelebration();document.querySelectorAll('.stage,.fx').forEach(e=>e.remove());show()}
+const show1=show;show=function(){show1();if(!S||S.mode==='study'||!$('#card'))return;const rows=app.querySelectorAll('.row'),row=rows[rows.length-1];row.classList.add('dock');
+if(S.said===false){const a=$('#card .a'),w=document.createElement('div'),b=document.createElement('button');w.className='sheet open';w.append(a);b.className='peek';b.textContent='إخفاء الجواب ▲';b.onclick=()=>{b.textContent=w.classList.toggle('open')?'إخفاء الجواب ▲':'إظهار الجواب ▼'};$('#card').classList.add('short');$('#card').after(b,w)}
+else if(last&&last.at===S.ids||last&&S.i>0){const u=document.createElement('button');u.className='peek';u.textContent='↶ تراجع عن آخر إجابة';u.onclick=undo;row.after(u)}};
+
+function blob(rx,ry,seed,dy=0){const p=Array.from({length:11},(_,k)=>{const a=k/11*6.283,r=1+.2*Math.sin(seed*3+k*2.7)+.09*Math.cos(seed+k*5);return[Math.cos(a)*rx*r,Math.sin(a)*ry*r+dy]}),m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];return 'M'+m(p[10],p[0])+p.map((q,k)=>'Q'+q+' '+m(q,p[(k+1)%11])).join('')+'Z'}
+const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0Q12-28 3-52" fill="none" stroke="#8d5a2b" stroke-width="7" stroke-linecap="round"/><g class="leaf"><path d="M3-52q-24-16-40 8q20-13 40-8q-12-28-36-18q25-3 36 18q8-31 36-21q-25 0-36 21q31-13 40 13q-19-18-40-13" fill="#1f8f4a"/><circle cx="1" cy="-49" r="4" fill="#6b3f1d"/><circle cx="8" cy="-48" r="4" fill="#7a4a22"/></g></g>`;
+function island(i){const[x,y]=PTS[i],n=i+1,on=open_(n),done=pct(n)===100,f=i%2?-1:1;return `<g transform="translate(${x} ${y})" onclick="voyage(${n})" style="cursor:pointer"><path d="${blob(90,46,i,12)}" fill="#8ff0f0" opacity=".45" class="wave"/><g ${on?'':'filter="url(#grey)"'}><path d="${blob(76,36,i,14)}" fill="#8a5a36"/><path d="${blob(76,36,i,4)}" fill="#f7d488"/><path d="${blob(58,26,i,-1)}" fill="url(#grass)"/>
+<g transform="scale(${f} 1)"><path d="M-55 0Q-42-30-30-48Q-22-60-13-44Q-2-24 12 0Q-20 10-55 0Z" fill="#7d8f6a"/><path d="M-30-48Q-22-60-13-44Q-2-24 12 0Q-10 6-20 4Q-14-22-30-48Z" fill="#5f7353"/><path d="M-36-38Q-22-66-10-38l-8-5-6 7-5-7Z" fill="#fff"/>
+${i%3===0?'<g transform="translate(26 -8)"><path d="M-13 0v-16h26V0z" fill="#e8c39e"/><path d="M-19-14L0-34L19-14Z" fill="#c0392b"/><path d="M-4 0v-10h8V0z" fill="#6b3f1d"/></g>':i%3===1?'<g transform="translate(28 -6)"><path d="M-9 0L-6-34H6L9 0z" fill="#fff"/><path d="M-8-13h16l1 7H-9z" fill="#d22a55"/><circle cy="-39" r="6" fill="#ffd21f"/><path d="M-8-43L0-52L8-43z" fill="#d22a55"/></g>':'<g transform="translate(24 -4)"><path d="M-18 0L0-30L18 0z" fill="#e67e22"/><path d="M-6 0L0-16L6 0z" fill="#5d2e0c"/></g>'}
+${palm(52,4,.8)}${palm(-50,10,.55)}<ellipse cx="4" cy="17" rx="11" ry="7" fill="#9aa5ad"/><ellipse cx="19" cy="19" rx="7" ry="5" fill="#7c878f"/></g></g>
+<circle cy="40" r="19" fill="${on?'#ffd21f':'#5b6785'}" stroke="#fff" stroke-width="4"/><text y="48" text-anchor="middle" font-size="22" font-family="Lalezar" fill="${on?'#1b1147':'#fff'}">${on?n:'🔒'}</text>${done?[-1,0,1].map((s,k)=>`<path class="star" transform="translate(${s*30} ${-86+Math.abs(s)*9})" d="${STAR}" fill="${k<stars(n)?'#ffd21f':'#ffffff66'}" stroke="#a35a00" stroke-width="2"/>`).join(''):on?`<text y="-70" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" stroke="#06435a" stroke-width="4" paint-order="stroke">${pct(n)}%</text>`:''}</g>`}
+function bridge(i){const d=curve(i),on=open_(i+2),rope=on?'#5c3a1a':'#4d6575';return `<path id="br${i}" d="${d}" fill="none" stroke="#00395a55" stroke-width="30" transform="translate(6 14)"/><path d="${d}" fill="none" stroke="${on?'#c98a46':'#8fa3b0'}" stroke-width="26" stroke-dasharray="8 4"/>${[-16,16].map(o=>`<g transform="translate(${o} -9)"><path d="${d}" fill="none" stroke="${rope}" stroke-width="3"/><path d="${d}" fill="none" stroke="${rope}" stroke-width="5" stroke-dasharray="4 26" transform="translate(0 5)"/></g>`).join('')}`}
+
+const show2=show;show=function(){show2();const t=$('#t');if(!t||!S||S.mode==='study'||!S.limit)return;t.parentNode.firstChild.textContent='';t.insertAdjacentHTML('beforebegin',`<svg class="clock" viewBox="-30 -34 60 64"><circle cx="-17" cy="-24" r="8" fill="#e0334f"/><circle cx="17" cy="-24" r="8" fill="#e0334f"/><circle r="27" fill="#e0334f"/><circle r="22" fill="#fff"/><path d="M0 0L${-21*Math.sin(Math.min(1,20/S.limit)*6.283)} ${-21*Math.cos(20/S.limit*6.283)}A21 21 0 ${20/S.limit>.5?1:0} 1 0-21Z" fill="#ff8a9c"/><path id="hm" d="M0 0V-18" stroke="#1b1147" stroke-width="4" stroke-linecap="round"/><path class="sec" d="M0 4V-20" stroke="#d22a55" stroke-width="2"/><circle r="3" fill="#1b1147"/></svg>`)};
+setInterval(()=>{const h=$('#hm'),live=h&&S&&S.said===null;document.body.classList.toggle('panic',!!live&&S.left<=20);if(h&&S)h.setAttribute('transform',`rotate(${(1-S.left/S.limit)*360})`)},100);
+
+let tune,bt=0;
+const note=(f,d,v=.07,type='square',at=0)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+function quiet(){clearInterval(tune);tune=null}
+function music(){quiet();if(!D.set.sound)return;try{ac=ac||new AudioContext();ac.resume();const M=[523,659,784,659,880,784,659,587,523,659,784,1047,988,784,880,0];bt=0;tune=setInterval(()=>{const h=$('#hero');if(!h){quiet();return}const walk=h.classList.contains('walk'),m=M[bt%16];if(m)note(m,.16,walk?.07:.045);if(bt%2===0)note([131,175,196,131][(bt>>3)%4],.22,.12,'triangle');if(walk)note(bt%4===0?70:5000,.05,bt%4===0?.2:.012,bt%4===0?'sine':'square');if(h.classList.contains('cheer')&&!h.dataset.f){h.dataset.f=1;[523,659,784,1047,784,1047,1319].forEach((f,i)=>note(f,i===6?.8:.18,.1,'sawtooth',i*.13))}bt++},190)}catch(e){}}
+const sea1=sea;sea=function(w){sea1(w);music()};
+
+home();
+</script></body></html>
